@@ -1,0 +1,106 @@
+%% Proposed ERD. This is not verified as the implemented database.
+%% Repository-confirmed migrations currently include identity/authentication tables only.
+erDiagram
+    ROLE ||--o{ USER_ROLE : assigned
+    USER ||--o{ USER_ROLE : has
+    USER ||--o{ ENCOUNTER : attends
+    PATIENT ||--o{ ENCOUNTER : has
+    ICU_UNIT ||--o{ BED : contains
+    ENCOUNTER ||--o{ BED_ASSIGNMENT : uses
+    BED ||--o{ BED_ASSIGNMENT : assigned_in
+    ENCOUNTER ||--o{ VITAL : has
+    ENCOUNTER ||--o{ LAB_RESULT : has
+    ENCOUNTER ||--o{ MEDICATION : has
+    MEDICATION ||--o{ MEDICATION_ADMINISTRATION : administered_as
+    ENCOUNTER ||--o{ MEDICATION_ADMINISTRATION : records
+    ENCOUNTER ||--o{ CLINICAL_NOTE : documents
+    ENCOUNTER ||--o{ ALERT : generates
+    USER ||--o{ CLINICAL_NOTE : authors
+    USER ||--o{ ALERT : acknowledges
+
+    ROLE {
+        uuid id PK
+        string code UK
+    }
+    USER {
+        uuid id PK
+        string username UK
+        string email UK
+        string password_hash
+        boolean enabled
+    }
+    USER_ROLE {
+        uuid user_id PK
+        uuid role_id PK
+    }
+    PATIENT {
+        uuid id PK
+        string medical_record_number UK
+        date date_of_birth
+    }
+    ICU_UNIT {
+        uuid id PK
+        string code UK
+    }
+    BED {
+        uuid id PK
+        uuid unit_id FK
+        string code
+    }
+    ENCOUNTER {
+        uuid id PK
+        uuid patient_id FK
+        uuid attending_doctor_id FK
+        timestamptz admission_datetime
+        timestamptz discharge_datetime
+        string status
+    }
+    BED_ASSIGNMENT {
+        uuid id PK
+        uuid encounter_id FK
+        uuid bed_id FK
+        timestamptz assigned_at
+        timestamptz released_at
+    }
+    VITAL {
+        uuid id PK
+        uuid encounter_id FK
+        string type_code
+        numeric numeric_value
+        timestamptz recorded_at
+    }
+    LAB_RESULT {
+        uuid id PK
+        uuid encounter_id FK
+        string test_code
+        numeric numeric_value
+        timestamptz resulted_at
+    }
+    MEDICATION {
+        uuid id PK
+        uuid encounter_id FK
+        string medication_name
+        numeric dose
+        timestamptz start_at
+    }
+    MEDICATION_ADMINISTRATION {
+        uuid id PK
+        uuid medication_id FK
+        uuid encounter_id FK
+        timestamptz administered_at
+    }
+    CLINICAL_NOTE {
+        uuid id PK
+        uuid encounter_id FK
+        uuid author_id FK
+        text content
+        timestamptz authored_at
+    }
+    ALERT {
+        uuid id PK
+        uuid encounter_id FK
+        string type
+        string severity
+        string status
+        timestamptz triggered_at
+    }

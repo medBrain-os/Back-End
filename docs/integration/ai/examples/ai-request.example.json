@@ -1,0 +1,16 @@
+{
+  "requestId": "00000000-0000-4000-8000-000000000101",
+  "patientId": "00000000-0000-4000-8000-000000000001",
+  "encounterId": "00000000-0000-4000-8000-000000000002",
+  "modelId": "example-model",
+  "modelVersion": "0-example",
+  "timestamp": "2026-01-01T12:00:00Z",
+  "features": [
+    {
+      "name": "heart_rate",
+      "value": 88,
+      "unit": "beats/min",
+      "observedAt": "2026-01-01T11:55:00Z"
+    }
+  ]
+}

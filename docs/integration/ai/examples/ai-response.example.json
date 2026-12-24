@@ -1,0 +1,16 @@
+{
+  "requestId": "00000000-0000-4000-8000-000000000101",
+  "modelId": "example-model",
+  "modelVersion": "0-example",
+  "generatedAt": "2026-01-01T12:00:01Z",
+  "prediction": {
+    "riskScore": 0.42,
+    "riskCategory": "TBD",
+    "predictionHorizon": "TBD",
+    "confidence": 0.80
+  },
+  "explanation": {
+    "supported": false,
+    "contributingFeatures": []
+  }
+}

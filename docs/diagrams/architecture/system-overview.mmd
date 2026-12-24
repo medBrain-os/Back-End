@@ -1,0 +1,8 @@
+%% Proposed system overview; components marked TBD require confirmation.
+flowchart LR
+  FE[Frontend - TBD] -->|Authenticated API calls| BE[Spring Boot backend]
+  BE --> DB[(PostgreSQL)]
+  BE -->|Proposed AI call| AI[AI service - TBD]
+  DE[Data Engineering / Database team] -->|Schema proposal and mappings| DB
+  DS[AI / Data Science team] -->|Model specification and deployment| AI
+  IOT[IoT devices - TBD] -->|Proposed device telemetry| BE

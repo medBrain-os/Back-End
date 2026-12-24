@@ -1,0 +1,11 @@
+{
+  "requestId": "00000000-0000-4000-8000-000000000101",
+  "errorCode": "AI_VALIDATION_ERROR",
+  "errorMessage": "Illustrative validation error.",
+  "timestamp": "2026-01-01T12:00:01Z",
+  "retryable": false,
+  "details": {
+    "field": "features",
+    "reason": "Illustrative; final codes and fields TBD"
+  }
+}

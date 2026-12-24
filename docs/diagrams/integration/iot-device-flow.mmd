@@ -1,0 +1,12 @@
+%% Proposed IoT device flow; protocol and payload are TBD.
+sequenceDiagram
+  participant DV as Device
+  participant GW as Gateway or ingestion service - TBD
+  participant BE as Spring Boot Backend
+  participant DB as PostgreSQL
+  DV->>GW: Sensor payload
+  GW->>BE: Forward validated payload - TBD
+  BE->>BE: Authenticate and validate device/payload
+  BE->>DB: Associate patient and encounter - TBD
+  BE->>DB: Store telemetry
+  BE-->>GW: Accepted or error response

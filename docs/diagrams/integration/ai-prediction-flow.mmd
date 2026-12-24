@@ -1,0 +1,17 @@
+%% Proposed AI prediction flow.
+sequenceDiagram
+  actor D as Doctor
+  participant FE as Frontend
+  participant BE as Spring Boot Backend
+  participant DB as PostgreSQL
+  participant AI as AI service
+  D->>FE: Access patient
+  FE->>BE: Authorized patient request
+  BE->>DB: Retrieve patient, encounter, and approved clinical data
+  DB-->>BE: Stored records
+  BE->>BE: Validate and map approved features
+  BE->>AI: Model inference request
+  AI-->>BE: Model response
+  BE->>BE: Validate response
+  BE->>DB: Persist approved result and metadata
+  BE-->>FE: Authorized result or error

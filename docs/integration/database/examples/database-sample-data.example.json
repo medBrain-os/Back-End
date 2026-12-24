@@ -1,0 +1,46 @@
+{
+  "patient": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "syntheticMedicalRecordNumber": "SYNTH-0001"
+  },
+  "encounter": {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "patientId": "00000000-0000-4000-8000-000000000001",
+    "admissionDatetime": "2026-01-01T08:00:00Z",
+    "status": "TBD"
+  },
+  "icuAdmission": {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "encounterId": "00000000-0000-4000-8000-000000000002",
+    "unitCode": "SYNTH-ICU",
+    "admittedAt": "2026-01-01T08:30:00Z"
+  },
+  "vitalMeasurements": [
+    {
+      "typeCode": "HEART_RATE",
+      "numericValue": 88,
+      "unit": "beats/min",
+      "recordedAt": "2026-01-01T11:55:00Z"
+    },
+    {
+      "typeCode": "SPO2",
+      "numericValue": 96,
+      "unit": "%",
+      "recordedAt": "2026-01-01T11:55:00Z"
+    }
+  ],
+  "labResults": [
+    {
+      "testCode": "CREATININE",
+      "numericValue": 1.1,
+      "unit": "TBD",
+      "resultedAt": "2026-01-01T10:30:00Z"
+    },
+    {
+      "testCode": "LACTATE",
+      "numericValue": 1.8,
+      "unit": "TBD",
+      "resultedAt": "2026-01-01T10:30:00Z"
+    }
+  ]
+}

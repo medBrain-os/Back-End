@@ -1,0 +1,139 @@
+openapi: 3.0.3
+info:
+  title: MedBrain OS Proposed AI Inference API
+  version: 0.1.0-draft
+  description: Proposed contract only. Endpoint and mechanism require AI team agreement.
+servers:
+  - url: https://ai.example.invalid
+    description: Placeholder; no production endpoint is defined.
+paths:
+  /v1/predictions:
+    post:
+      summary: Proposed model inference endpoint
+      description: TBD and pending AI team agreement.
+      operationId: createPrediction
+      parameters:
+        - in: header
+          name: X-Correlation-ID
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InferenceRequest'
+            example:
+              $ref: './ai-request.example.json'
+      responses:
+        '200':
+          description: Inference accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InferenceResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Contract or feature validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: AI service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    Feature:
+      type: object
+      required: [name, value]
+      properties:
+        name:
+          type: string
+        value:
+          description: Final types are model-specific and TBD.
+        unit:
+          type: string
+        observedAt:
+          type: string
+          format: date-time
+    InferenceRequest:
+      type: object
+      required: [requestId, patientId, encounterId, modelId, modelVersion, timestamp, features]
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        patientId:
+          type: string
+          format: uuid
+        encounterId:
+          type: string
+          format: uuid
+        modelId:
+          type: string
+        modelVersion:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        features:
+          type: array
+          items:
+            $ref: '#/components/schemas/Feature'
+    Prediction:
+      type: object
+      properties:
+        riskScore:
+          type: number
+          format: double
+        riskCategory:
+          type: string
+        predictionHorizon:
+          type: string
+        confidence:
+          type: number
+          format: double
+    InferenceResponse:
+      type: object
+      required: [requestId, modelId, modelVersion, generatedAt, prediction]
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        modelId:
+          type: string
+        modelVersion:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+        prediction:
+          $ref: '#/components/schemas/Prediction'
+    ErrorResponse:
+      type: object
+      required: [requestId, errorCode, errorMessage, timestamp, retryable]
+      properties:
+        requestId:
+          type: string
+        errorCode:
+          type: string
+        errorMessage:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        retryable:
+          type: boolean
+        details:
+          type: object
+          additionalProperties: true
